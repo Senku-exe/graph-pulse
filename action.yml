@@ -1,0 +1,21 @@
+name: "graph-pulse"
+description: "Zero-dependency directed graph engine with Dijkstra shortest paths, PageRank power iteration, and Tarjan SCC."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to graph-pulse"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run graph-pulse
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        graph-pulse $TOOL_ARGS
